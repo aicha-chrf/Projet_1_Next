@@ -1,0 +1,37 @@
+import mongoose from "mongoose";
+//  mongoose afin de pouvoir creer notre schema
+
+const userSchema = new mongoose.Schema({
+    userName:{
+        type:String,
+        required: true,
+        unique:true   
+    },
+
+    normalizedUserName: {
+         type:String,
+         required: true,
+        unique:true 
+    }, 
+
+   email: {
+        type:String,
+        required: true,
+        unique:true 
+   },
+
+   password : {
+        type:String,
+        required: true
+      
+   }
+
+//    isAdmin : {
+//         type:Boolean ,
+//        default: false 
+//    }
+
+
+})
+
+export const User = mongoose.models?.User || mongoose.model("User", userSchema )
